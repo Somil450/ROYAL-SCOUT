@@ -13,7 +13,8 @@ venv/
 .venv/
 .env
 
-# Generated CSV exports & logs (keep royal_scout_report.pdf available for cloud download button)
+# Generated CSV exports & logs (keep PDF & journey MP4 available for live app download)
 reports/generated_reports/*.csv
+reports/generated_reports/_video_previews/
 *.log
 .DS_Store

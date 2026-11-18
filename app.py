@@ -173,7 +173,7 @@ nav_rows = [
     ("pages/2_Batter_Intelligence.py", "2. Batter Intelligence", "All 10 batters: complete dataset metrics, Pace vs Spin splits, exact 2026 career tables, Strong Points & Weak Points to Work On."),
     ("pages/3_Bowler_Intelligence.py", "3. Bowler Intelligence", "All 10 bowlers: economy/wicket splits, vs RHB/LHB matchups, exact 2026 career tables, Strong Points & Weak Points to Work On."),
     ("pages/4_Pressure_Lab.py", "4. Pressure Lab", "Normal vs Pressure quadrant scatters, RRR × Wickets heatmaps, over-by-over pressure incidence & pure High-Pressure rankings."),
-    ("pages/5_Player_Comparison.py", "5. Player Comparison", "Compare ANY 2–4 players (all 20 supported!) across All-Format Real Careers, Pressure Radar, Matchups & Strong/Weak Points."),
+    ("pages/5_Player_Comparison.py", "5. Player Comparison", "Compare ANY 2–20 players simultaneously across All-Format Real Careers, Pressure Radar, Matchups & Strong/Weak Points."),
     ("pages/6_Scouting_Board.py", "6. Final Scouting Board", "Top 10 Batters & Bowlers scouting dossiers with live weight sliders, Strong/Weak coaching cards & WHY WE PICK blueprints."),
     ("pages/7_Methodology.py", "7. Methodology & Audit", "Empirical CSV audit, exact cricket formulas, Empirical Bayes shrinkage curve & 5-scenario weight sensitivity."),
 ]
@@ -191,3 +191,39 @@ for i, (page_path, title, desc) in enumerate(nav_rows):
             unsafe_allow_html=True,
         )
         st.page_link(page_path, label=f"Open {title} →", width="stretch")
+
+# Featured Showcase Video Player + Download (Ready for Google Drive / Social Submission)
+VIDEO_PATH = os.path.join(ROOT, "reports", "generated_reports", "ROYAL_SCOUT_IPL2027_Journey.mp4")
+if os.path.exists(VIDEO_PATH) and os.path.getsize(VIDEO_PATH) > 10_000:
+    section_header("ROYAL SCOUT — War-Room Journey Video", "1080p Narrated Showcase · Ready to Watch or Download for Submission")
+    v_col, info_col = st.columns([1.8, 1.0])
+    with v_col:
+        st.video(VIDEO_PATH)
+    with info_col:
+        st.markdown(
+            """
+            <div class="player-card podium-card-pink" style="padding:18px 20px;">
+              <div style="font-size:0.74rem;font-weight:800;letter-spacing:1.2px;color:#F472B6;text-transform:uppercase;">
+                OFFICIAL SUBMISSION REEL · 1080P HD
+              </div>
+              <h4 style="margin:6px 0 8px 0;">Inside the ROYAL SCOUT War Room</h4>
+              <p style="font-size:0.84rem;color:#CBD5E1;line-height:1.55;margin-bottom:12px;">
+                A narrated 6-scene walkthrough covering our 200,999-ball data audit, Match-Context Pressure Engine,
+                Empirical Bayes shrinkage, top IPL 2027 batter &amp; bowler picks (Karun Nair, Shimron Hetmyer,
+                Kamindu Mendis, Wanindu Hasaranga, Deepak Chahar, Sonny Baker), and live platform tour.
+              </p>
+              <div style="font-size:0.78rem;color:#FCD34D;margin-bottom:10px;">
+                Ready to upload to Google Drive, LinkedIn, Instagram Reels, or YouTube (@rajasthanroyals · @unstop.world).
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with open(VIDEO_PATH, "rb") as vf:
+            st.download_button(
+                "⬇ Download Journey Video (MP4)",
+                data=vf.read(),
+                file_name="ROYAL_SCOUT_IPL2027_Journey.mp4",
+                mime="video/mp4",
+                width="stretch",
+            )
