@@ -631,14 +631,50 @@ def inject_css() -> None:
     st.markdown(GLOBAL_CSS, unsafe_allow_html=True)
 
 
-@st.cache_data(show_spinner="Booting ROYAL SCOUT War-Room & auditing ball-by-ball dataset...")
+@st.cache_resource(show_spinner="Loading ROYAL SCOUT War-Room dataset...")
 def get_base_data() -> Tuple[Dict[str, Any], str]:
     base = build_base_dataset()
     refreshed_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     return base, refreshed_at
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
+def _get_cached_analysis(
+    formats_key: Tuple[str, ...],
+    seasons_key: Tuple[str, ...],
+    stages_key: Tuple[str, ...],
+    teams_key: Tuple[str, ...],
+    bat_w_key: Tuple[Tuple[str, float], ...],
+    bowl_w_key: Tuple[Tuple[str, float], ...],
+) -> Dict[str, Any]:
+    """Zero-copy cached analysis lookup: instant (<1ms) for default & repeated filter views."""
+    base, _ = get_base_data()
+    is_default_filters = not (formats_key or seasons_key or stages_key or teams_key)
+    bat_w = dict(bat_w_key)
+    bowl_w = dict(bowl_w_key)
+    is_default_weights = (bat_w == DEFAULT_BATTER_WEIGHTS) and (bowl_w == DEFAULT_BOWLER_WEIGHTS)
+
+    if is_default_filters and is_default_weights and "default_results" in base:
+        return base["default_results"]
+
+    bbb_filtered = filter_deliveries(
+        base["bbb_ctx"],
+        seasons=list(seasons_key) or None,
+        comp_categories=list(formats_key) or None,
+        over_stages=list(stages_key) or None,
+        teams=list(teams_key) or None,
+    )
+    results = run_full_analysis(
+        base,
+        bbb_filtered=bbb_filtered,
+        batter_weights=bat_w,
+        bowler_weights=bowl_w,
+    )
+    results["bbb_filtered"] = bbb_filtered
+    return results
+
+
+@st.cache_resource(show_spinner=False)
 def get_image_sources() -> Dict[str, Any]:
     if os.path.exists(IMAGE_SOURCES_PATH):
         with open(IMAGE_SOURCES_PATH, "r", encoding="utf-8") as f:
@@ -646,6 +682,7 @@ def get_image_sources() -> Dict[str, Any]:
     return {"players": {}}
 
 
+@st.cache_resource(show_spinner=False)
 def _img_to_base64(rel_path: str) -> Optional[str]:
     full = os.path.join(ROOT, rel_path)
     if not os.path.exists(full):
@@ -742,11 +779,18 @@ def render_sidebar_and_filters(
             except Exception:
                 pass
 
-        all_formats = sorted(bbb_ctx["comp_category"].dropna().unique().tolist()) if "comp_category" in bbb_ctx.columns else []
-        all_seasons = sorted(bbb_ctx["season"].dropna().astype(str).unique().tolist()) if "season" in bbb_ctx.columns else []
-        all_teams = sorted(
-            set(bbb_ctx["home_team"].dropna().unique()) | set(bbb_ctx["away_team"].dropna().unique())
-        ) if {"home_team", "away_team"}.issubset(bbb_ctx.columns) else []
+        flt_opts = base.get("filter_options") or {}
+        all_formats = flt_opts.get("formats") or (
+            sorted(bbb_ctx["comp_category"].dropna().unique().tolist()) if "comp_category" in bbb_ctx.columns else []
+        )
+        all_seasons = flt_opts.get("seasons") or (
+            sorted(bbb_ctx["season"].dropna().astype(str).unique().tolist()) if "season" in bbb_ctx.columns else []
+        )
+        all_teams = flt_opts.get("teams") or (
+            sorted(set(bbb_ctx["home_team"].dropna().unique()) | set(bbb_ctx["away_team"].dropna().unique()))
+            if {"home_team", "away_team"}.issubset(bbb_ctx.columns)
+            else []
+        )
         all_stages = ["Powerplay", "Middle", "Death"]
 
         active_cnt = sum(
@@ -825,6 +869,7 @@ def render_sidebar_and_filters(
                 )
 
         if st.button("↻ Refresh Data Cache", width="stretch"):
+            st.cache_resource.clear()
             st.cache_data.clear()
             st.rerun()
 
@@ -840,21 +885,14 @@ def render_sidebar_and_filters(
             unsafe_allow_html=True,
         )
 
-    bbb_filtered = filter_deliveries(
-        bbb_ctx,
-        seasons=sel_seasons or None,
-        comp_categories=sel_formats or None,
-        over_stages=sel_stages or None,
-        teams=sel_teams or None,
+    results = _get_cached_analysis(
+        tuple(sorted(sel_formats)),
+        tuple(sorted(sel_seasons)),
+        tuple(sorted(sel_stages)),
+        tuple(sorted(sel_teams)),
+        tuple(sorted(bat_w.items())),
+        tuple(sorted(bowl_w.items())),
     )
-
-    results = run_full_analysis(
-        base,
-        bbb_filtered=bbb_filtered,
-        batter_weights=bat_w,
-        bowler_weights=bowl_w,
-    )
-    results["bbb_filtered"] = bbb_filtered
 
     active_filters = {
         "formats": sel_formats,

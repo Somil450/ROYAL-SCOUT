@@ -2,6 +2,7 @@
 data/*.csv
 data/*.pdf
 data/data_audit.json
+data/*.pkl
 
 # Python bytecode & environments
 __pycache__/

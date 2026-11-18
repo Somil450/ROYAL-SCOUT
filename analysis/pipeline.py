@@ -2,8 +2,11 @@
 analysis/pipeline.py
 End-to-end orchestration pipeline for ROYAL SCOUT (IPL 2027).
 Provides a single source of truth for the Streamlit dashboard, PDF report
-generator, CSV exports, and validation scripts.
+generator, CSV exports, and validation scripts — with automatic mtime-validated
+binary caching for sub-second startup and instant page navigation.
 """
+import os
+import pickle
 from typing import Any, Dict, List, Optional
 import pandas as pd
 
@@ -19,12 +22,48 @@ from analysis.batting_metrics import calculate_batting_stats
 from analysis.bowling_metrics import calculate_bowling_stats
 from analysis.ranking_model import rank_batters, rank_bowlers, sensitivity_analysis
 
+CACHE_SCHEMA_VERSION = "v4_matchups_2026_exact"
+CSV_FILES = [
+    "ball_by_ball.csv",
+    "matches.csv",
+    "playing_eleven.csv",
+    "competition_team_player_mapping.csv",
+    "teams.csv",
+    "competitions.csv",
+]
+
+
+def _data_fingerprint(data_dir: str) -> str:
+    """Compute a fast fingerprint from CSV filenames, sizes, and mtimes."""
+    parts = [CACHE_SCHEMA_VERSION]
+    for fn in CSV_FILES:
+        fp = os.path.join(data_dir, fn)
+        if os.path.exists(fp):
+            st = os.stat(fp)
+            parts.append(f"{fn}:{st.st_size}:{int(st.st_mtime)}")
+        else:
+            parts.append(f"{fn}:MISSING")
+    return "|".join(parts)
+
 
 def build_base_dataset(
     data_dir: str = DEFAULT_DATA_DIR,
     pressure_config: Optional[PressureConfig] = None,
+    use_disk_cache: bool = True,
 ) -> Dict[str, Any]:
-    """Load, clean, audit, and compute delivery-level pressure context once."""
+    """Load, clean, audit, and compute delivery-level pressure context once (with disk cache)."""
+    cache_path = os.path.join(data_dir, ".royal_scout_cache.pkl")
+    fp = _data_fingerprint(data_dir)
+
+    if use_disk_cache and pressure_config is None and os.path.exists(cache_path):
+        try:
+            with open(cache_path, "rb") as f:
+                cached = pickle.load(f)
+            if isinstance(cached, dict) and cached.get("_fingerprint") == fp:
+                return cached
+        except Exception:
+            pass  # Cache unreadable or stale — rebuild cleanly below
+
     raw = load_all_data(data_dir=data_dir)
     audit = generate_data_audit(raw)
     registry = build_shortlist_registry(raw)
@@ -36,13 +75,43 @@ def build_base_dataset(
     bbb_ctx = add_match_context(bbb_clean, matches=raw["matches"], config=pressure_config)
     pressure_summary = summarize_pressure_distribution(bbb_ctx)
 
-    return {
-        "raw": raw,
+    # Precompute sidebar filter options once (avoids scanning 200k rows on every page load)
+    all_formats = sorted(bbb_ctx["comp_category"].dropna().unique().tolist()) if "comp_category" in bbb_ctx.columns else []
+    all_seasons = sorted(bbb_ctx["season"].dropna().astype(str).unique().tolist()) if "season" in bbb_ctx.columns else []
+    all_teams = sorted(
+        set(bbb_ctx["home_team"].dropna().unique()) | set(bbb_ctx["away_team"].dropna().unique())
+    ) if {"home_team", "away_team"}.issubset(bbb_ctx.columns) else []
+
+    # Slim raw dict: drop duplicate 200k-row raw ball_by_ball (bbb_ctx holds all cleaned deliveries)
+    slim_raw = {k: v for k, v in raw.items() if k != "ball_by_ball"}
+
+    base: Dict[str, Any] = {
+        "_fingerprint": fp,
+        "raw": slim_raw,
         "audit": audit,
         "registry": registry,
         "bbb_ctx": bbb_ctx,
         "pressure_summary": pressure_summary,
+        "filter_options": {
+            "formats": all_formats,
+            "seasons": all_seasons,
+            "teams": all_teams,
+        },
     }
+
+    # Precompute default unfiltered analysis once so cold startup is instant
+    default_results = run_full_analysis(base, bbb_filtered=bbb_ctx)
+    default_results["bbb_filtered"] = bbb_ctx
+    base["default_results"] = default_results
+
+    if use_disk_cache and pressure_config is None:
+        try:
+            with open(cache_path, "wb") as f:
+                pickle.dump(base, f, protocol=pickle.HIGHEST_PROTOCOL)
+        except Exception:
+            pass
+
+    return base
 
 
 def filter_deliveries(
@@ -55,20 +124,22 @@ def filter_deliveries(
     teams: Optional[List[str]] = None,
 ) -> pd.DataFrame:
     """Apply interactive dashboard filters cleanly without mutating cached base data."""
-    df = bbb_ctx
+    if not any([seasons, comp_categories, competitions, over_stages, pressure_categories, teams]):
+        return bbb_ctx
+    mask = pd.Series(True, index=bbb_ctx.index)
     if seasons:
-        df = df[df["season"].astype(str).isin([str(s) for s in seasons])]
-    if comp_categories and "comp_category" in df.columns:
-        df = df[df["comp_category"].isin(comp_categories)]
-    if competitions and "comp_name" in df.columns:
-        df = df[df["comp_name"].isin(competitions)]
-    if over_stages and "over_stage" in df.columns:
-        df = df[df["over_stage"].isin(over_stages)]
-    if pressure_categories and "pressure_category" in df.columns:
-        df = df[df["pressure_category"].isin(pressure_categories)]
-    if teams and {"home_team", "away_team"}.issubset(df.columns):
-        df = df[df["home_team"].isin(teams) | df["away_team"].isin(teams)]
-    return df
+        mask &= bbb_ctx["season"].astype(str).isin([str(s) for s in seasons])
+    if comp_categories and "comp_category" in bbb_ctx.columns:
+        mask &= bbb_ctx["comp_category"].isin(comp_categories)
+    if competitions and "comp_name" in bbb_ctx.columns:
+        mask &= bbb_ctx["comp_name"].isin(competitions)
+    if over_stages and "over_stage" in bbb_ctx.columns:
+        mask &= bbb_ctx["over_stage"].isin(over_stages)
+    if pressure_categories and "pressure_category" in bbb_ctx.columns:
+        mask &= bbb_ctx["pressure_category"].isin(pressure_categories)
+    if teams and {"home_team", "away_team"}.issubset(bbb_ctx.columns):
+        mask &= bbb_ctx["home_team"].isin(teams) | bbb_ctx["away_team"].isin(teams)
+    return bbb_ctx[mask]
 
 
 def run_full_analysis(
@@ -91,10 +162,16 @@ def run_full_analysis(
     bat_sens = sensitivity_analysis(bat_raw, role="Batter")
     bowl_sens = sensitivity_analysis(bowl_raw, role="Bowler")
 
+    pres_sum = (
+        base["pressure_summary"]
+        if bbb_use is base["bbb_ctx"] and "pressure_summary" in base
+        else summarize_pressure_distribution(bbb_use)
+    )
+
     return {
         "batters": bat_ranked,
         "bowlers": bowl_ranked,
         "batter_sensitivity": bat_sens,
         "bowler_sensitivity": bowl_sens,
-        "pressure_summary": summarize_pressure_distribution(bbb_use),
+        "pressure_summary": pres_sum,
     }
