@@ -494,7 +494,7 @@ def generate_pdf_and_csvs() -> Dict[str, str]:
             "• <b>Provisional Low-Sample Performers:</b> Sonny Baker (59 pressure balls, 4 matches), Mahli Beardman (18 pressure balls, 1 match), "
             "and Anmolpreet Singh (31 pressure balls, 4 innings) show intriguing raw efficiency but carry wider statistical uncertainty; "
             "Empirical Bayes shrinkage prevents them from outranking high-volume leaders artificially.<br/>"
-            "• <b>Final Conclusion:</b> For IPL 2027 high-leverage recruitment, <b>Karun Nair, Jacob Bethell, Nitish Rana, and M. Shahrukh Khan</b> "
+            "• <b>Final Conclusion:</b> For IPL 2027 high-leverage recruitment, <b>Karun Nair, Shimron Hetmyer, Nitish Rana, and M. Shahrukh Khan</b> "
             "form the highest-confidence batting core, while <b>Wanindu Hasaranga, Mayank Markande, and Deepak Chahar</b> anchor the proven bowling tier "
             "(with <b>Sonny Baker</b> as the premier high-upside pace watch).",
             s_body,

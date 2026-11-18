@@ -43,50 +43,51 @@ def _row_bowl(fmt: str, mat: Any, inn: Any, wkts: Any, avg: Any, econ: Any, bbi:
 
 
 EXTERNAL_BATTER_STATS: Dict[str, Dict[str, Any]] = {
-    "Jacob Bethell": {
-        "scope": "Overall T20 (T20I + IPL + Blast + Hundred + BBL)",
-        "ext_matches": 108,
-        "ext_innings": 99,
-        "ext_runs": 2028,
-        "ext_avg": 24.43,
-        "ext_sr": 141.81,
-        "ext_hs": "105",
-        "ext_50s_100s": "10 / 1",
-        "total_senior_matches": 160,  # 108 T20 + 21 ODI/List A + 31 FC
-        "ipl_matches": 9, "ipl_runs": 163, "ipl_avg": 18.11, "ipl_sr": 140.52,
-        "fc_matches": 31, "fc_runs": 1439, "fc_avg": 28.78,
-        "la_matches": 21, "la_runs": 603, "la_avg": 33.50,
-        "ipl_summary": "9m, 163r @ 18.11 (SR 140.5, HS 55, RCB)",
-        "t20i_summary": "35m, 786r @ 31.44 (SR 151.2, HS 105, 1×100, 4×50)",
-        "list_a_summary": "ODI: 21m, 603r @ 33.50 (SR 92.5, HS 110)",
+    "Shimron Hetmyer": {
+        "scope": "Overall T20 (IPL + T20I + CPL + MLC + ILT20 + SA20)",
+        "ext_matches": 344,
+        "ext_innings": 319,
+        "ext_runs": 6865,
+        "ext_avg": 26.40,
+        "ext_sr": 143.74,
+        "ext_hs": "100",
+        "ext_50s_100s": "35 / 1",
+        "total_senior_matches": 478,  # 344 T20 + 93 List A + 41 FC
+        "ipl_matches": 94, "ipl_runs": 1560, "ipl_avg": 27.37, "ipl_sr": 149.28,
+        "fc_matches": 41, "fc_runs": 2163, "fc_avg": 30.46,
+        "la_matches": 93, "la_runs": 2635, "la_avg": 32.13,
+        "ipl_summary": "94m, 1,560r @ 27.37 (SR 149.28, HS 75, 5×50, RR/DC/RCB)",
+        "t20i_summary": "89m, 1,759r @ 24.43 (SR 142.31, HS 85, 9×50)",
+        "list_a_summary": "93m, 2,635r @ 32.13 (SR 101.22, HS 139, 7×100; 58 ODIs: 1,612r @ 32.90)",
         "fc_included": True,
-        "fc_scope": "First-Class (Warwickshire & England)",
-        "fc_summary": "31 FC mat, 52 inn, 1,439 runs @ 28.78 (HS 154, 1×100, 10×50)",
+        "fc_scope": "First-Class & Tests (Guyana & West Indies)",
+        "fc_summary": "41 FC mat, 74 inn, 2,163 runs @ 30.46 (HS 107, 1×100, 12×50 | 16 Tests: 838r @ 27.93)",
         "formats": [
-            _row_bat("Overall T20 (All Leagues)", 108, 99, 2028, 24.43, 141.81, "105", "10 / 1", "Also 22 T20 wkts @ 8.39 econ (BBI 4/11)"),
-            _row_bat("IPL (RCB)", 9, 9, 163, 18.11, 140.52, "55", "1 / 0", "Royal Challengers Bengaluru"),
-            _row_bat("T20I (England)", 35, 31, 786, 31.44, 151.15, "105", "4 / 1", "England international; 8 T20I wkts"),
-            _row_bat("ODI (England)", 21, 19, 603, 33.50, 92.48, "110", "4 / 1", "England 50-over international"),
-            _row_bat("First-Class (FC)", 31, 52, 1439, 28.78, 52.74, "154", "10 / 1", "Warwickshire & England Tests"),
+            _row_bat("Overall T20 (All Leagues)", 344, 319, 6865, 26.40, 143.74, "100", "35 / 1", "IPL, T20I, CPL, MLC, ILT20, SA20 veteran"),
+            _row_bat("IPL (RR / DC / RCB)", 94, 86, 1560, 27.37, 149.28, "75", "5 / 0", "Rajasthan Royals core finisher"),
+            _row_bat("T20I (West Indies)", 89, 79, 1759, 24.43, 142.31, "85", "9 / 0", "West Indies international power-hitter"),
+            _row_bat("ODI (West Indies)", 58, 53, 1612, 32.90, 105.50, "139", "5 / 5", "5 ODI centuries (HS 139 vs India)"),
+            _row_bat("List A (Overall)", 93, 88, 2635, 32.13, 101.22, "139", "11 / 7", "Includes 58 ODIs + Guyana Super50"),
+            _row_bat("First-Class / Tests", 41, 74, 2163, 30.46, 75.20, "107", "12 / 1", "Includes 16 Tests (838 runs @ 27.93, HS 93)"),
         ],
         "strong_points": [
-            "Elite spin destroyer in dataset: 171.8 SR & 42.7 Avg vs Spin (299 runs / 174 balls, only 7 dismissals).",
-            "Elevates under pressure (+5.2 SR vs normal to 150.9 Pressure SR, 37.3 Pressure Avg) with a lethal 221.6 Death SR.",
-            "All-format England pedigree (160 senior matches; T20I 105, ODI 110, FC 154) plus useful left-arm spin (22 T20 wkts).",
+            "Highest proven pressure volume in the shortlist: 1,421 runs off 935 pressure balls (83 inn) at 152.0 Pressure SR (+1.3 vs normal) & 63.6% consistency.",
+            "Elite pace & death finisher: 164.6 SR & 31.3 Avg vs Pace (1,251 runs / 760 balls), 168.2 Death SR, and 160.1 SR in successful chases.",
+            "Massive real all-format pedigree (478 senior matches: 344 T20s / 6,865 runs; 94 IPL games @ 149.3 SR; 5 ODI centuries).",
         ],
         "weak_points_to_work": [
-            "Pace dismissal frequency: averages just 18.5 at 132.6 SR vs Pace in dataset (20 of 27 dismissals to pace).",
-            "High caught-out share (23 of 27 dismissals caught) — refine shot selection against hard-length seamers in overs 1–6.",
-            "IPL conversion still developing (18.11 avg across 9 IPL games) — turn brisk 20s into 50+ match-winning knocks.",
+            "Clear spin dip in dataset: drops -33.1 SR & -11.2 Avg vs Spin (131.5 SR, 20.1 Avg across 489 balls) compared to Pace (164.6 SR, 31.3 Avg).",
+            "High aerial-catch dismissal rate (57 of 72 dataset dismissals = 79.2% Caught) — improve strike rotation vs middle-overs leg-spin/off-spin.",
+            "Middle-over tempo lags death tempo (137.4 Middle SR vs 168.2 Death SR) — reduce 35.6% pressure dot-ball rate in overs 11–15.",
         ],
-        "highlights": "160 senior matches (108 T20s, 2,028 runs @ 141.8 SR; T20I 105; ODI 110; FC 154) + 22 T20 wkts.",
+        "highlights": "478 senior matches: 344 T20s (6,865r @ 143.7 SR), 94 IPL (1,560r @ 149.3 SR), 89 T20Is, 58 ODIs (5×100), 16 Tests.",
         "source": "CricTracker / ESPNcricinfo / ICC",
-        "tactical_role": "Left-Hand Spin-Destroying #3/#4 & Death Finisher",
+        "tactical_role": "Left-Hand Death-Overs Finisher & Pace Destroyer (#5/#6)",
         "why_we_pick": (
-            "Rare left-handed England international who destroys spin (171.8 SR, 42.7 Avg vs Spin), accelerates under pressure "
-            "(150.9 Pressure SR, 221.6 Death SR), and breaks up right-hand lineups in Jaipur's middle overs while adding bonus SLA spin."
+            "Battle-tested Rajasthan Royals death finisher with the largest high-leverage sample in the entire pool (935 pressure balls, 83 innings, "
+            "152.0 Pressure SR, 63.6% consistency, 168.2 Death SR, 164.6 SR vs Pace) plus 94 IPL matches at 149.3 SR and 344 overall T20s."
         ),
-        "tactical_risk": "Vulnerable vs hard-length pace (18.5 Avg, 20 dismissals to pace) and consumes an overseas slot.",
+        "tactical_risk": "Noticeably slower vs Spin (131.5 SR, 20.1 Avg vs 164.6 SR vs Pace), 79% caught dismissals, and consumes an overseas slot.",
     },
     "Matthew Breetzke": {
         "scope": "Overall T20 (SA20 + IPL + T20I + Blast)",

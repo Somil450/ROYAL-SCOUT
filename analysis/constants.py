@@ -9,7 +9,7 @@ from typing import Dict, List
 
 # Fixed 20-player shortlist — DO NOT alter, replace, or remove players.
 BATTERS: List[str] = [
-    "Jacob Bethell",
+    "Shimron Hetmyer",
     "Matthew Breetzke",
     "Bevon Jacobs",
     "Anmolpreet Singh",
@@ -121,11 +121,11 @@ BOWLER_PRIOR_BALLS = 60.0
 # External biographical reference (clearly separated from dataset-derived metrics)
 # Batting/bowling styles cross-checked against dataset columns where present.
 EXTERNAL_BIO: Dict[str, Dict[str, str]] = {
-    "Jacob Bethell": {
-        "nationality": "England",
-        "primary_role": "Batting All-Rounder",
+    "Shimron Hetmyer": {
+        "nationality": "West Indies",
+        "primary_role": "Middle-Order Finisher",
         "batting_style": "Left-hand bat",
-        "bowling_style": "Slow left-arm orthodox",
+        "bowling_style": "Right-arm offbreak",
     },
     "Matthew Breetzke": {
         "nationality": "South Africa",

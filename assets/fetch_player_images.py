@@ -27,7 +27,7 @@ os.makedirs(IMG_DIR, exist_ok=True)
 HEADERS = {"User-Agent": "RoyalScoutIPL2027/1.0 (https://github.com/royal-scout; cricket analytics)"}
 
 WIKI_HINTS = {
-    "Jacob Bethell": "Jacob Bethell",
+    "Shimron Hetmyer": "Shimron Hetmyer",
     "Matthew Breetzke": "Matthew Breetzke",
     "Bevon Jacobs": "Bevon Jacobs",
     "Anmolpreet Singh": "Anmolpreet Singh",

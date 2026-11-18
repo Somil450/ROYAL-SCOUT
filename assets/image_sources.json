@@ -4,15 +4,15 @@
     "last_checked": "2026-11-18"
   },
   "players": {
-    "Jacob Bethell": {
-      "photo": null,
-      "initials": "JB",
+    "Shimron Hetmyer": {
+      "photo": "assets/player_images/shimron_hetmyer.jpg",
+      "initials": "SH",
       "color": "#4265C5",
-      "verified": false,
-      "source_url": null,
-      "credit": null,
-      "license": null,
-      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shimron_Hetmyer.jpg",
+      "credit": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "notes": "Verified cricketer Wikipedia portrait (Shimron Hetmyer)."
     },
     "Matthew Breetzke": {
       "photo": null,

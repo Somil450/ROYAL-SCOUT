@@ -85,7 +85,7 @@ def test_independent_raw_csv_reconciliation_5_batters_and_5_bowlers():
     clean_bbb = add_match_context(clean_ball_by_ball(raw_bbb, raw["matches"], raw["competitions"]), raw["matches"])
 
     five_batters = [
-        (23311, "Jacob Bethell"),
+        (3297, "Shimron Hetmyer"),
         (4246, "Nitish Rana"),
         (3782, "M. Shahrukh Khan"),
         (7059, "Nehal Wadhera"),
