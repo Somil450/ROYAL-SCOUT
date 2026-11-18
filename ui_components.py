@@ -77,43 +77,53 @@ GLOBAL_CSS = """
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.38) !important;
 }
 [data-testid="stSidebar"] > div:first-child {
-    padding-top: 0.65rem !important;
+    padding-top: 0 !important;
+}
+[data-testid="stSidebarHeader"] {
+    height: 1.5rem !important;
+    min-height: 0 !important;
+    padding: 0.35rem 0.75rem 0 0.75rem !important;
+    margin-bottom: 0 !important;
 }
 [data-testid="stSidebarContent"] {
-    padding-top: 0.45rem !important;
+    padding-top: 0 !important;
+}
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.75rem !important;
 }
 .rr-sidebar-brand {
     background: linear-gradient(135deg, rgba(234, 26, 133, 0.14) 0%, rgba(19, 27, 53, 0.96) 55%, rgba(37, 74, 165, 0.22) 100%);
     border: 1px solid rgba(234, 26, 133, 0.36);
     border-top: 3px solid #EA1A85;
     border-radius: 13px;
-    padding: 11px 12px 9px 12px;
-    margin-bottom: 10px;
+    padding: 9px 11px 8px 11px;
+    margin-bottom: 6px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
 }
 .rr-nav-section-lbl {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: #64748B;
-    margin: 10px 4px 6px 4px;
+    margin: 6px 4px 4px 4px;
 }
 [data-testid="stSidebar"] [data-testid="stPageLink"] {
-    margin-bottom: 3px !important;
+    margin-bottom: 2px !important;
 }
 [data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"] {
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
-    padding: 8px 12px !important;
-    border-radius: 10px !important;
+    padding: 6px 11px !important;
+    border-radius: 9px !important;
     background: rgba(255, 255, 255, 0.025) !important;
     border: 1px solid rgba(255, 255, 255, 0.05) !important;
     color: #CBD5E1 !important;
     font-family: 'Inter', sans-serif !important;
-    font-size: 0.85rem !important;
+    font-size: 0.83rem !important;
     font-weight: 600 !important;
     transition: all 0.16s ease !important;
 }
