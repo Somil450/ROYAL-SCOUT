@@ -15,7 +15,12 @@ from analysis.constants import (
     DEFAULT_BOWLER_WEIGHTS,
     PressureConfig,
 )
-from analysis.data_cleaning import DEFAULT_DATA_DIR, clean_ball_by_ball, load_all_data
+from analysis.data_cleaning import (
+    DEFAULT_DATA_DIR,
+    clean_ball_by_ball,
+    ensure_data_extracted,
+    load_all_data,
+)
 from analysis.data_validation import build_shortlist_registry, generate_data_audit
 from analysis.pressure_model import add_match_context, summarize_pressure_distribution
 from analysis.batting_metrics import calculate_batting_stats
@@ -52,6 +57,7 @@ def build_base_dataset(
     use_disk_cache: bool = True,
 ) -> Dict[str, Any]:
     """Load, clean, audit, and compute delivery-level pressure context once (with disk cache)."""
+    ensure_data_extracted(data_dir)
     cache_path = os.path.join(data_dir, ".royal_scout_cache.pkl")
     fp = _data_fingerprint(data_dir)
 

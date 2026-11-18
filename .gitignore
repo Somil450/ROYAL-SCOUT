@@ -1,4 +1,4 @@
-# Proprietary competition data (never commit raw CSVs)
+# Raw uncompressed competition CSVs & local caches (compressed bundle used for private Streamlit Cloud)
 data/*.csv
 data/*.pdf
 data/data_audit.json
@@ -13,8 +13,7 @@ venv/
 .venv/
 .env
 
-# Generated outputs & logs
-reports/generated_reports/*.pdf
+# Generated CSV exports & logs (keep royal_scout_report.pdf available for cloud download button)
 reports/generated_reports/*.csv
 *.log
 .DS_Store

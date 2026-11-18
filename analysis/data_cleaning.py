@@ -20,6 +20,7 @@ Documented transformations:
 6. Innings stage (`over_stage`): Powerplay (overs 1-6), Middle (7-15), Death (16-20).
 """
 import os
+import tarfile
 from typing import Any, Dict, Optional
 import numpy as np
 import pandas as pd
@@ -104,8 +105,27 @@ def get_innings_stage(over: Any, ball: Optional[int] = None) -> str:
     return classify_over_stage(over)
 
 
+def ensure_data_extracted(data_dir: str = DEFAULT_DATA_DIR) -> None:
+    """
+    If uncompressed CSVs are absent (e.g. fresh cloud container) but the bundled
+    compressed archive `royal_scout_pack.tar.gz` is present, extract it safely.
+    """
+    bbb_path = os.path.join(data_dir, "ball_by_ball.csv")
+    archive_path = os.path.join(data_dir, "royal_scout_pack.tar.gz")
+    if os.path.exists(bbb_path) or not os.path.exists(archive_path):
+        return
+    with tarfile.open(archive_path, "r:gz") as tf:
+        for member in tf.getmembers():
+            if member.isfile() and member.name.endswith(".csv") and "/" not in member.name and "\\" not in member.name:
+                src = tf.extractfile(member)
+                if src is not None:
+                    with open(os.path.join(data_dir, member.name), "wb") as dst:
+                        dst.write(src.read())
+
+
 def load_all_data(data_dir: str = DEFAULT_DATA_DIR) -> Dict[str, pd.DataFrame]:
     """Load all six competition CSV files from data_dir preserving raw provenance."""
+    ensure_data_extracted(data_dir)
     file_map = {
         "ball_by_ball": "ball_by_ball.csv",
         "matches": "matches.csv",

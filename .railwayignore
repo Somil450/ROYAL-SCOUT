@@ -1,0 +1,13 @@
+.git/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+.env
+*.log
+.DS_Store
+data/.royal_scout_cache.pkl
+data/problem_statement.pdf
+reports/generated_reports/
