@@ -1,0 +1,208 @@
+{
+  "attribution": {
+    "policy": "Only verified portraits from Wikimedia Commons / Wikipedia matching the exact cricketer biography are cached locally. Players without verified freely-licensed portraits display a styled ROYAL SCOUT initials emblem.",
+    "last_checked": "2026-11-18"
+  },
+  "players": {
+    "Jacob Bethell": {
+      "photo": null,
+      "initials": "JB",
+      "color": "#4265C5",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Matthew Breetzke": {
+      "photo": null,
+      "initials": "MB",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Bevon Jacobs": {
+      "photo": "assets/player_images/bevon_jacobs.jpg",
+      "initials": "BJ",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bevon_Jacobs.jpg",
+      "credit": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "notes": "Verified cricketer Wikipedia portrait (Bevon Jacobs)."
+    },
+    "Anmolpreet Singh": {
+      "photo": "assets/player_images/anmolpreet_singh.jpg",
+      "initials": "AS",
+      "color": "#F27AA8",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anmolpreet_Singh_2.jpg",
+      "credit": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "notes": "Verified cricketer Wikipedia portrait (Anmolpreet Singh)."
+    },
+    "Nehal Wadhera": {
+      "photo": null,
+      "initials": "NW",
+      "color": "#4265C5",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Nitish Rana": {
+      "photo": null,
+      "initials": "NR",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Abishek Porel": {
+      "photo": null,
+      "initials": "AP",
+      "color": "#4265C5",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "M. Shahrukh Khan": {
+      "photo": "assets/player_images/m_shahrukh_khan.jpg",
+      "initials": "MK",
+      "color": "#F27AA8",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg",
+      "credit": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "notes": "Verified cricketer Wikipedia portrait (Shahrukh Khan (cricketer))."
+    },
+    "Karun Nair": {
+      "photo": "assets/player_images/karun_nair.jpg",
+      "initials": "KN",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Karun_nair_With_Rashid_Zirak.jpg",
+      "credit": "User:Vishu@2008",
+      "license": "CC BY-SA 4.0",
+      "notes": "Verified cricketer Wikipedia portrait (Karun Nair)."
+    },
+    "Danish Malewar": {
+      "photo": null,
+      "initials": "DM",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Nahid Rana": {
+      "photo": "assets/player_images/nahid_rana.jpg",
+      "initials": "NR",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nahid_Rana_2024_(cropped).jpg",
+      "credit": "Press Information Department",
+      "license": "Public domain",
+      "notes": "Verified cricketer Wikipedia portrait (Nahid Rana)."
+    },
+    "Wanindu Hasaranga": {
+      "photo": "assets/player_images/wanindu_hasaranga.jpg",
+      "initials": "WH",
+      "color": "#F27AA8",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Waniya.jpg",
+      "credit": "04 ATM 04",
+      "license": "CC BY-SA 4.0",
+      "notes": "Verified cricketer Wikipedia portrait (Wanindu Hasaranga)."
+    },
+    "Sonny Baker": {
+      "photo": "assets/player_images/sonny_baker.jpg",
+      "initials": "SB",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:3_34_Sonny_Baker_mugshot.jpg",
+      "credit": "Dave Morton",
+      "license": "Public domain",
+      "notes": "Verified cricketer Wikipedia portrait (Sonny Baker)."
+    },
+    "Mahli Beardman": {
+      "photo": null,
+      "initials": "MB",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Deepak Chahar": {
+      "photo": "assets/player_images/deepak_chahar.jpg",
+      "initials": "DC",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Deepak_Chahar.jpg",
+      "credit": "G. D. GOENKA SCHOOL, AGRA",
+      "license": "CC BY 3.0",
+      "notes": "Verified cricketer Wikipedia portrait (Deepak Chahar)."
+    },
+    "Mayank Markande": {
+      "photo": null,
+      "initials": "MM",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Chama Milind": {
+      "photo": null,
+      "initials": "CM",
+      "color": "#4265C5",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Shivam Shukla": {
+      "photo": null,
+      "initials": "SS",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    },
+    "Akash Deep": {
+      "photo": "assets/player_images/akash_deep.jpg",
+      "initials": "AD",
+      "color": "#4265C5",
+      "verified": true,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Akash_Deep_photo.jpg",
+      "credit": "Devrath Magahiya",
+      "license": "CC0",
+      "notes": "Verified cricketer Wikipedia portrait (Akash Deep)."
+    },
+    "Naman Tiwari": {
+      "photo": null,
+      "initials": "NT",
+      "color": "#F27AA8",
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
+    }
+  }
+}

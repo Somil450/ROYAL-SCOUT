@@ -1,0 +1,19 @@
+# Proprietary competition data (never commit raw CSVs)
+data/*.csv
+data/*.pdf
+data/data_audit.json
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+.env
+
+# Generated outputs & logs
+reports/generated_reports/*.pdf
+reports/generated_reports/*.csv
+*.log
+.DS_Store
