@@ -67,19 +67,107 @@ GLOBAL_CSS = """
     max-width: 1420px;
 }
 
-/* ── Sidebar: Sleek Royal Indigo Navigation Rail ─────────────── */
+/* ── Sidebar: Sleek Rajasthan Royals War-Room Navigation Rail ── */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
 [data-testid="stSidebar"] {
-    background: #0D142B !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: linear-gradient(180deg, #090F22 0%, #0E1630 55%, #12122B 100%) !important;
+    border-right: 1px solid rgba(234, 26, 133, 0.24) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.38) !important;
 }
-[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
-    border-radius: 8px;
-    margin: 2px 6px;
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 0.65rem !important;
 }
-[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
-    background: rgba(234, 26, 133, 0.18) !important;
-    border-left: 3px solid #EA1A85 !important;
+[data-testid="stSidebarContent"] {
+    padding-top: 0.45rem !important;
 }
+.rr-sidebar-brand {
+    background: linear-gradient(135deg, rgba(234, 26, 133, 0.14) 0%, rgba(19, 27, 53, 0.96) 55%, rgba(37, 74, 165, 0.22) 100%);
+    border: 1px solid rgba(234, 26, 133, 0.36);
+    border-top: 3px solid #EA1A85;
+    border-radius: 13px;
+    padding: 11px 12px 9px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+.rr-nav-section-lbl {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #64748B;
+    margin: 10px 4px 6px 4px;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink"] {
+    margin-bottom: 3px !important;
+}
+[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.025) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: #CBD5E1 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    transition: all 0.16s ease !important;
+}
+[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover {
+    background: rgba(234, 26, 133, 0.14) !important;
+    border-color: rgba(234, 26, 133, 0.45) !important;
+    color: #FFFFFF !important;
+    transform: translateX(3px);
+}
+[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"][aria-current="page"] {
+    background: linear-gradient(90deg, rgba(234, 26, 133, 0.28) 0%, rgba(37, 74, 165, 0.24) 100%) !important;
+    border: 1px solid rgba(234, 26, 133, 0.65) !important;
+    border-left: 3.5px solid #EA1A85 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(234, 26, 133, 0.20) !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background: rgba(19, 27, 53, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 11px !important;
+    margin-top: 8px !important;
+}
+.rr-sidebar-footer {
+    background: rgba(19, 27, 53, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.71rem;
+    color: #94A3B8;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* ── Responsive Multi-Player Comparison Card Grid ────────────── */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+    margin: 10px 0 18px 0;
+}
+.compare-mini-card {
+    background: #131B35;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 13px;
+    padding: 13px 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.compare-mini-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(234, 26, 133, 0.50);
+}
+
 [data-testid="stHeader"] {
     background: rgba(11, 16, 33, 0.82) !important;
     backdrop-filter: blur(12px);
@@ -634,16 +722,25 @@ def render_sidebar_and_filters(
     audit = base["audit"]
 
     with st.sidebar:
-        st.markdown(render_logo_html(width=245, height=66), unsafe_allow_html=True)
-        st.markdown(
-            '<div style="font-size:0.70rem;color:#F472B6;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;">'
-            'IPL 2027 · Pressure Intelligence</div>'
-            '<div style="font-size:0.69rem;color:#64748B;">Independent scouting suite inspired by Rajasthan Royals. Not an official franchise product.</div>',
-            unsafe_allow_html=True,
-        )
-        st.divider()
+        st.markdown(render_logo_html(width=252, height=69), unsafe_allow_html=True)
 
-        st.markdown("##### Dataset Filters")
+        # Custom Rajasthan Royals War-Room Navigation Rail (replaces ugly default 'app' nav)
+        st.markdown('<div class="rr-nav-section-lbl">War-Room Navigation</div>', unsafe_allow_html=True)
+        nav_items = [
+            ("app.py", "War Room Home", "👑"),
+            ("pages/1_Command_Centre.py", "Command Centre", "📊"),
+            ("pages/2_Batter_Intelligence.py", "Batter Intelligence", "🏏"),
+            ("pages/3_Bowler_Intelligence.py", "Bowler Intelligence", "🎯"),
+            ("pages/4_Pressure_Lab.py", "Pressure Lab", "🔥"),
+            ("pages/5_Player_Comparison.py", "Player Comparison", "⚖️"),
+            ("pages/6_Scouting_Board.py", "Final Scouting Board", "🏆"),
+            ("pages/7_Methodology.py", "Methodology & Audit", "📐"),
+        ]
+        for page_path, label, icon in nav_items:
+            try:
+                st.page_link(page_path, label=label, icon=icon, width="stretch")
+            except Exception:
+                pass
 
         all_formats = sorted(bbb_ctx["comp_category"].dropna().unique().tolist()) if "comp_category" in bbb_ctx.columns else []
         all_seasons = sorted(bbb_ctx["season"].dropna().astype(str).unique().tolist()) if "season" in bbb_ctx.columns else []
@@ -652,46 +749,53 @@ def render_sidebar_and_filters(
         ) if {"home_team", "away_team"}.issubset(bbb_ctx.columns) else []
         all_stages = ["Powerplay", "Middle", "Death"]
 
-        if st.button("Reset Filters", width="stretch"):
-            for k in ["flt_formats", "flt_seasons", "flt_teams", "flt_stages"]:
-                if k in st.session_state:
-                    st.session_state[k] = []
-            st.rerun()
+        active_cnt = sum(
+            len(st.session_state.get(k, []))
+            for k in ["flt_formats", "flt_seasons", "flt_stages", "flt_teams"]
+        )
+        flt_title = f"🎛️ Dataset Filters ({active_cnt} active)" if active_cnt else "🎛️ Dataset Filters"
 
-        sel_formats = st.multiselect(
-            "Competition Format",
-            options=all_formats,
-            default=st.session_state.get("flt_formats", []),
-            key="flt_formats",
-            placeholder="All formats (IPL & T20I)",
-        )
-        sel_seasons = st.multiselect(
-            "Season",
-            options=all_seasons,
-            default=st.session_state.get("flt_seasons", []),
-            key="flt_seasons",
-            placeholder="All seasons (2022–2026)",
-        )
-        sel_stages = st.multiselect(
-            "Innings Stage",
-            options=all_stages,
-            default=st.session_state.get("flt_stages", []),
-            key="flt_stages",
-            placeholder="All stages (PP / Mid / Death)",
-        )
-        sel_teams = st.multiselect(
-            "Team Filter",
-            options=all_teams,
-            default=st.session_state.get("flt_teams", []),
-            key="flt_teams",
-            placeholder="All teams",
-        )
+        st.markdown('<div class="rr-nav-section-lbl">Controls &amp; Exports</div>', unsafe_allow_html=True)
+        with st.expander(flt_title, expanded=bool(active_cnt)):
+            if st.button("Reset Filters", width="stretch"):
+                for k in ["flt_formats", "flt_seasons", "flt_teams", "flt_stages"]:
+                    if k in st.session_state:
+                        st.session_state[k] = []
+                st.rerun()
+
+            sel_formats = st.multiselect(
+                "Competition Format",
+                options=all_formats,
+                default=st.session_state.get("flt_formats", []),
+                key="flt_formats",
+                placeholder="All formats (IPL & T20I)",
+            )
+            sel_seasons = st.multiselect(
+                "Season",
+                options=all_seasons,
+                default=st.session_state.get("flt_seasons", []),
+                key="flt_seasons",
+                placeholder="All seasons (2022–2026)",
+            )
+            sel_stages = st.multiselect(
+                "Innings Stage",
+                options=all_stages,
+                default=st.session_state.get("flt_stages", []),
+                key="flt_stages",
+                placeholder="All stages (PP / Mid / Death)",
+            )
+            sel_teams = st.multiselect(
+                "Team Filter",
+                options=all_teams,
+                default=st.session_state.get("flt_teams", []),
+                key="flt_teams",
+                placeholder="All teams",
+            )
 
         bat_w = dict(DEFAULT_BATTER_WEIGHTS)
         bowl_w = dict(DEFAULT_BOWLER_WEIGHTS)
         if show_weight_controls:
-            st.divider()
-            with st.expander("Configure Reliability Weights", expanded=False):
+            with st.expander("⚙️ Reliability Weights", expanded=False):
                 st.caption("Weights auto-normalize to 100%.")
                 st.markdown("**Batter Weights**")
                 bat_w["pressure_sr"] = st.slider("Pressure SR (%)", 0, 50, 25, key="bw_sr") / 100.0
@@ -709,25 +813,31 @@ def render_sidebar_and_filters(
                 bowl_w["consistency"] = st.slider("Consistency (%)", 0, 40, 15, key="ww_con") / 100.0
                 bowl_w["sample_size"] = st.slider("Sample Reliability (%)", 0, 30, 10, key="ww_sam") / 100.0
 
-        st.divider()
-        if st.button("Refresh Data Cache", width="stretch"):
-            st.cache_data.clear()
-            st.rerun()
-
         if os.path.exists(PDF_REPORT_PATH):
+            st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
             with open(PDF_REPORT_PATH, "rb") as pf:
                 st.download_button(
-                    "Download Scouting PDF",
+                    "📄 Download Scouting PDF",
                     data=pf.read(),
                     file_name="ROYAL_SCOUT_IPL2027_Report.pdf",
                     mime="application/pdf",
                     width="stretch",
                 )
 
-        st.caption(
-            f"Window: {audit['earliest_date']} → {audit['latest_date']}  \n"
-            f"Deliveries: {audit['total_deliveries']:,}  \n"
-            f"Refreshed: {refreshed_at}"
+        if st.button("↻ Refresh Data Cache", width="stretch"):
+            st.cache_data.clear()
+            st.rerun()
+
+        st.markdown(
+            f"""
+            <div class="rr-sidebar-footer">
+              <div style="color:#6EE7B7;font-weight:700;margin-bottom:2px;">● LIVE VERIFIED DATASET</div>
+              <div>{audit['earliest_date']} → {audit['latest_date']}</div>
+              <div><b>{audit['total_matches_with_bbb']:,}</b> matches · <b>{audit['total_deliveries']:,}</b> balls</div>
+              <div style="color:#64748B;margin-top:4px;font-size:0.66rem;">Independent RR-inspired scouting suite. Not an official franchise product.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
     bbb_filtered = filter_deliveries(
