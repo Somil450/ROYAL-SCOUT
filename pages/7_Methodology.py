@@ -98,7 +98,7 @@ st.markdown(
     <div class="formula-box">
       <b>Relational Join Architecture:</b><br/>
       • <code>ball_by_ball.csv</code> joined to <code>matches.csv</code> on <code>match_id</code> (LEFT JOIN) and to <code>competitions.csv</code> on <code>comp_id</code>.<br/>
-      • All 20 shortlist players resolved to verified unique <code>player_id</code> via normalized exact matching (resolving punctuation alias <code>M. Shahrukh Khan → M Shahrukh Khan [ID 3782]</code>).<br/>
+      • All 20 shortlist players resolved to verified unique <code>player_id</code> via normalized exact matching (preventing false merges across 7 homonymous dataset player names).<br/>
       • Matches played combine <code>playing_eleven.csv</code> where <code>is_played == True</code> (excluding 8,667 unused bench rows) with active ball-by-ball appearances.<br/><br/>
       <b>Extras &amp; Delivery Rules (Audited Against Dataset Taxonomy):</b><br/>
       • <b>Legal Delivery (Bowler):</b> <code>extras_type NOT IN {'wide', 'Overstep', 'other'}</code>. Both <code>Overstep</code> (576 rows) and <code>other</code> (264 rows) represent re-bowled no-balls.<br/>
@@ -198,7 +198,7 @@ st.markdown(
       <ul>
         <li><b>Zero-Delivery Squad Members:</b> Chama Milind (ID 3479), Shivam Shukla (ID 56800), and Naman Tiwari (ID 45965) appear in squad / bench tables only with 0 deliveries bowled in the supplied 2022–2026 ball-by-ball files. Danish Malewar (ID 48953) has only 5 balls faced (1 pressure ball). They are transparently flagged rather than imputed.</li>
         <li><b>Format &amp; Opposition Heterogeneity:</b> The dataset spans IPL and bilateral/ICC T20I matches across diverse venues and opposition tiers. Global format filters on the sidebar allow isolating IPL-only vs. T20I-only records.</li>
-        <li><b>Role Asymmetry:</b> Top-order batters (e.g., Anmolpreet Singh, Abishek Porel) naturally face fewer late-chase high-RRR balls than finishers (e.g., M. Shahrukh Khan), while Powerplay bowlers (Deepak Chahar) face different scoring baselines than middle-over spinners (Wanindu Hasaranga). Phase splits are provided alongside overall pressure scores to control for role context.</li>
+        <li><b>Role Asymmetry:</b> Top-order batters (e.g., Anmolpreet Singh, Abishek Porel) naturally face fewer late-chase high-RRR balls than finishers (e.g., Shimron Hetmyer), while Powerplay bowlers (Deepak Chahar) face different scoring baselines than middle-over spinners (Wanindu Hasaranga). Phase splits are provided alongside overall pressure scores to control for role context.</li>
         <li><b>Missing Ball-by-Ball Matches:</b> 16 of 883 metadata matches lack ball-by-ball rows (primarily abandoned/no-result fixtures) and are excluded from delivery aggregates.</li>
         <li><b>Reproducibility:</b> All transformations reside in modular Python files under <code>analysis/</code>, tested by <code>pytest tests/ -v</code>, with raw proprietary CSVs excluded from Git via <code>.gitignore</code>.</li>
       </ul>

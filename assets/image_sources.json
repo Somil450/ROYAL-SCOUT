@@ -74,15 +74,15 @@
       "license": null,
       "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
     },
-    "M. Shahrukh Khan": {
-      "photo": "assets/player_images/m_shahrukh_khan.jpg",
-      "initials": "MK",
+    "Kamindu Mendis": {
+      "photo": null,
+      "initials": "KM",
       "color": "#F27AA8",
-      "verified": true,
-      "source_url": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg",
-      "credit": "Dee03",
-      "license": "CC BY-SA 4.0",
-      "notes": "Verified cricketer Wikipedia portrait (Shahrukh Khan (cricketer))."
+      "verified": false,
+      "source_url": null,
+      "credit": null,
+      "license": null,
+      "notes": "No verified Wikimedia Commons portrait available; displaying styled initials placeholder."
     },
     "Karun Nair": {
       "photo": "assets/player_images/karun_nair.jpg",

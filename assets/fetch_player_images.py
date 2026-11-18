@@ -34,7 +34,7 @@ WIKI_HINTS = {
     "Nehal Wadhera": "Nehal Wadhera",
     "Nitish Rana": "Nitish Rana",
     "Abishek Porel": "Abishek Porel",
-    "M. Shahrukh Khan": "Shahrukh Khan (cricketer)",
+    "Kamindu Mendis": "Kamindu Mendis",
     "Karun Nair": "Karun Nair",
     "Danish Malewar": "Danish Malewar",
     "Nahid Rana": "Nahid Rana",

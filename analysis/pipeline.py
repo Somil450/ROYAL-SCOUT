@@ -27,7 +27,7 @@ from analysis.batting_metrics import calculate_batting_stats
 from analysis.bowling_metrics import calculate_bowling_stats
 from analysis.ranking_model import rank_batters, rank_bowlers, sensitivity_analysis
 
-CACHE_SCHEMA_VERSION = "v5_hetmyer_2026"
+CACHE_SCHEMA_VERSION = "v6_kamindu_mendis_2026"
 CSV_FILES = [
     "ball_by_ball.csv",
     "matches.csv",

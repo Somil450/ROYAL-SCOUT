@@ -87,7 +87,7 @@ def test_independent_raw_csv_reconciliation_5_batters_and_5_bowlers():
     five_batters = [
         (3297, "Shimron Hetmyer"),
         (4246, "Nitish Rana"),
-        (3782, "M. Shahrukh Khan"),
+        (4904, "Kamindu Mendis"),
         (7059, "Nehal Wadhera"),
         (930, "Karun Nair"),
     ]

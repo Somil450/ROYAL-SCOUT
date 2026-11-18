@@ -16,7 +16,7 @@ BATTERS: List[str] = [
     "Nehal Wadhera",
     "Nitish Rana",
     "Abishek Porel",
-    "M. Shahrukh Khan",
+    "Kamindu Mendis",
     "Karun Nair",
     "Danish Malewar",
 ]
@@ -163,11 +163,11 @@ EXTERNAL_BIO: Dict[str, Dict[str, str]] = {
         "batting_style": "Left-hand bat",
         "bowling_style": "Not applicable",
     },
-    "M. Shahrukh Khan": {
-        "nationality": "India",
-        "primary_role": "Power Finisher",
-        "batting_style": "Right-hand bat",
-        "bowling_style": "Right-arm offbreak",
+    "Kamindu Mendis": {
+        "nationality": "Sri Lanka",
+        "primary_role": "Batting All-Rounder (Ambidextrous Spin)",
+        "batting_style": "Left-hand bat",
+        "bowling_style": "Ambidextrous (RA Offbreak & SLA Orthodox)",
     },
     "Karun Nair": {
         "nationality": "India",
