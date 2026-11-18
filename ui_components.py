@@ -732,21 +732,21 @@ def render_strengths_weaknesses_html(
     title_strong: str = "Strong Points (Verified Real Data)",
     title_weak: str = "Weak Points to Work On (Coaching Focus)",
 ) -> str:
-    """Render clean 2-column Strong Points vs Weak Points to Work On HTML panel."""
+    """Render clean 2-column Strong Points vs Weak Points to Work On HTML panel (single-line safe for CommonMark)."""
     s_items = "".join(f"<li>{pt}</li>" for pt in (strong_points or ["Empirical profile available in data tables."]))
     w_items = "".join(f"<li>{pt}</li>" for pt in (weak_points or ["Continue tracking against IPL-level opposition."]))
-    return f"""
-    <div class="sw-grid">
-      <div class="sw-strong-box">
-        <div class="sw-title-strong">✓ {title_strong}</div>
-        <ul class="sw-list">{s_items}</ul>
-      </div>
-      <div class="sw-weak-box">
-        <div class="sw-title-weak">▲ {title_weak}</div>
-        <ul class="sw-list">{w_items}</ul>
-      </div>
-    </div>
-    """
+    return (
+        f'<div class="sw-grid">'
+        f'<div class="sw-strong-box">'
+        f'<div class="sw-title-strong">✓ {title_strong}</div>'
+        f'<ul class="sw-list">{s_items}</ul>'
+        f'</div>'
+        f'<div class="sw-weak-box">'
+        f'<div class="sw-title-weak">▲ {title_weak}</div>'
+        f'<ul class="sw-list">{w_items}</ul>'
+        f'</div>'
+        f'</div>'
+    )
 
 
 def render_sidebar_and_filters(

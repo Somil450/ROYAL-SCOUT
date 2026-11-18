@@ -146,18 +146,16 @@ for idx, (_, row) in enumerate(sub.iterrows()):
         career_quick = f"T20: {ext.get('ext_wickets', 0)}w @ Econ {fmt_num(ext.get('ext_econ'), 2)}"
     role_tag = f" · {r_pool}" if is_all20 else ""
     cards_html.append(
-        f"""
-        <div class="compare-mini-card" style="border-top:3.5px solid {col_hex};">
-          {avatar}
-          <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:0.94rem;color:#F8FAFC;margin:8px 0 4px 0;">{pname}</div>
-          <div style="margin-bottom:5px;">{badge}</div>
-          <div style="font-family:Rajdhani,sans-serif;font-size:1.35rem;font-weight:700;color:{col_hex};line-height:1.05;">{sc_txt}</div>
-          <div style="font-size:0.72rem;color:#94A3B8;margin-top:2px;">Rank {rk}{role_tag}</div>
-          <div style="font-size:0.73rem;color:#E2E8F0;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);">
-            <b>{ext.get('total_senior_matches', 0)} Senior Mat</b><br/>{career_quick}
-          </div>
-        </div>
-        """
+        f'<div class="compare-mini-card" style="border-top:3.5px solid {col_hex};">'
+        f'{avatar}'
+        f'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:0.94rem;color:#F8FAFC;margin:8px 0 4px 0;">{pname}</div>'
+        f'<div style="margin-bottom:5px;">{badge}</div>'
+        f'<div style="font-family:Rajdhani,sans-serif;font-size:1.35rem;font-weight:700;color:{col_hex};line-height:1.05;">{sc_txt}</div>'
+        f'<div style="font-size:0.72rem;color:#94A3B8;margin-top:2px;">Rank {rk}{role_tag}</div>'
+        f'<div style="font-size:0.73rem;color:#E2E8F0;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);">'
+        f'<b>{ext.get("total_senior_matches", 0)} Senior Mat</b><br/>{career_quick}'
+        f'</div>'
+        f'</div>'
     )
 
 st.markdown(f'<div class="compare-grid">{"".join(cards_html)}</div>', unsafe_allow_html=True)
